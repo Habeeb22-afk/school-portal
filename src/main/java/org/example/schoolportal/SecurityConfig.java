@@ -68,6 +68,9 @@ public class SecurityConfig {
             if (users.findByUsername("admin").isEmpty()) {
                 users.save(new AppUser("admin", encoder.encode("admin123"), "ADMIN"));
             }
+            if (users.findByUsername("teacher1").isEmpty()) {
+                users.save(new AppUser("teacher1", encoder.encode("teacher123"), "TEACHER"));
+            }
         };
     }
 }
