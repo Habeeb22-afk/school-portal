@@ -30,4 +30,9 @@ public class AppUser {
     public String getUsername() { return username; }
     public String getPassword() { return password; }
     public String getRole() { return role; }
+
+    private Long studentId; // only used for STUDENT accounts
+
+    public Long getStudentId() { return studentId; }
+    public void setStudentId(Long studentId) { this.studentId = studentId; }
 }
