@@ -45,6 +45,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/students").authenticated()
                         .requestMatchers("/students/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/students").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/scores").hasAnyRole("ADMIN", "TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/scores").hasAnyRole("ADMIN", "TEACHER")
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
         return http.build();
