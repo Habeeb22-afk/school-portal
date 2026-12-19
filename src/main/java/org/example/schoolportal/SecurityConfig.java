@@ -55,7 +55,9 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                System.getenv().getOrDefault("FRONTEND_URL", "http://localhost:5173")));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -63,7 +65,7 @@ public class SecurityConfig {
         return source;
     }
 
-    // Creates a first admin so you can log in. Development only.
+    // Creates demo accounts so you can log in. Development only.
     @Bean
     CommandLineRunner createAdmin(AppUserRepository users, PasswordEncoder encoder) {
         return args -> {
