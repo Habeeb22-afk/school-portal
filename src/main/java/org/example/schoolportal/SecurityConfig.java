@@ -68,15 +68,18 @@ public class SecurityConfig {
     // Creates demo accounts so you can log in. Development only.
     @Bean
     CommandLineRunner createAdmin(AppUserRepository users, PasswordEncoder encoder) {
+        String adminPw = System.getenv().getOrDefault("ADMIN_PASSWORD", "admin123");
+        String teacherPw = System.getenv().getOrDefault("TEACHER_PASSWORD", "teacher123");
+        String studentPw = System.getenv().getOrDefault("STUDENT_PASSWORD", "student123");
         return args -> {
             if (users.findByUsername("admin").isEmpty()) {
-                users.save(new AppUser("admin", encoder.encode("admin123"), "ADMIN"));
+                users.save(new AppUser("admin", encoder.encode(adminPw), "ADMIN"));
             }
             if (users.findByUsername("teacher1").isEmpty()) {
-                users.save(new AppUser("teacher1", encoder.encode("teacher123"), "TEACHER"));
+                users.save(new AppUser("teacher1", encoder.encode(teacherPw), "TEACHER"));
             }
             if (users.findByUsername("student1").isEmpty()) {
-                AppUser s = new AppUser("student1", encoder.encode("student123"), "STUDENT");
+                AppUser s = new AppUser("student1", encoder.encode(studentPw), "STUDENT");
                 s.setStudentId(2L);
                 users.save(s);
             }
